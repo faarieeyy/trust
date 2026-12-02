@@ -11,7 +11,7 @@ const chapters = [
         <em>not looking away.</em>
       </>
     ),
-    text: 'On her way to work on Kozhikode’s SM Street, Rani would stop to offer food, water or whatever help she could to people living on the streets. The work began long before the Trust had a name.',
+    text: 'Before there was a trust, there was Rani’s habit of stopping. On her way to work on Kozhikode’s SM Street, she stepped off the bus to offer food, water, and care to handcart pullers and people living on the streets.',
     image: '/assets/founder-with-mother.webp',
     alt: 'Rani sharing a moment with an elderly woman',
     label: 'A relationship, not a transaction.',
@@ -24,7 +24,7 @@ const chapters = [
         <em>its way.</em>
       </>
     ),
-    text: 'After an elderly care home had to close, food offered by Tali Temple brought Rani back to service. She and two student volunteers shared the meal with people waiting nearby.',
+    text: 'After closing an early elderly home under financial strain, leftover food from Tali Temple on Sree Narayana Guru Jayanthi brought Rani back to service—serving around 200 people alongside two NSS students.',
     image: '/assets/food-preparation.webp',
     alt: 'Food prepared for a community distribution',
     label: 'The first meal at Tali Temple.',
@@ -37,7 +37,7 @@ const chapters = [
         <em>a time.</em>
       </>
     ),
-    text: 'Rani cooked again the next day. The food distribution continued, and volunteers and donors joined the work. Aashritha was formally registered in 2017.',
+    text: 'The next day, Rani cooked at home using money saved for her children’s school fees. Over a decade later, volunteers and donors sustain what she calls a “trust stamped with the signature of God.”',
     image: '/assets/equipment-support.webp',
     alt: 'Medical equipment being distributed to people in need',
     label: 'A wider circle of care.',
@@ -85,9 +85,11 @@ export default function JourneySection() {
 
           <div className="journey-grid">
             <div className="journey-copy">
-              <p className="journey-date">{activeChapter.date}</p>
-              <h2 id="journey-title">{activeChapter.title}</h2>
-              <p className="journey-description">{activeChapter.text}</p>
+              <div key={currentStep} className="journey-chapter-animate">
+                <p className="journey-date">{activeChapter.date}</p>
+                <h2 id="journey-title">{activeChapter.title}</h2>
+                <p className="journey-description">{activeChapter.text}</p>
+              </div>
               <div className="journey-steps" aria-label="Founder story chapters">
                 {[0, 1, 2].map((stepIdx) => (
                   <button
@@ -141,24 +143,24 @@ export default function JourneySection() {
           <p className="journey-date">01</p>
           <h3>It began with not looking away.</h3>
           <p>
-            Rani’s charitable work began around 2009, when she would stop on her way to work to help hungry people and those
-            living on the street.
+            Before there was a trust, there was Rani’s habit of stopping. Around 2009, on her way to work on SM Street in
+            Kozhikode, she stepped off the bus to offer food, water, and kindness to hungry people on the streets.
           </p>
         </article>
         <article>
           <p className="journey-date">02 · Tali Temple</p>
           <h3>A meal found its way.</h3>
           <p>
-            After a home for elderly women had to close, food offered by Tali Temple brought Rani back to service. She and two
-            student volunteers shared the meal with people waiting nearby.
+            After closing an early elderly home under financial strain, leftover food from Tali Temple on Sree Narayana Guru
+            Jayanthi brought Rani back to service alongside two NSS students.
           </p>
         </article>
         <article>
           <p className="journey-date">03 · Since then</p>
           <h3>One day at a time.</h3>
           <p>
-            The next day, Rani cooked again. The food distribution continued, and over time volunteers and donors joined the
-            work. Aashritha was formally registered in 2017.
+            The next day, Rani cooked at home using money saved for her children’s school fees. Over a decade later,
+            volunteers and donors sustain what she calls a “trust stamped with the signature of God.”
           </p>
         </article>
       </div>

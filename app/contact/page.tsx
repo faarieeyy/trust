@@ -65,6 +65,13 @@ export default function ContactPage() {
                 <strong>+91 94961 51579</strong>
               </span>
             </a>
+            <a className="contact-method" href="tel:+919961811148">
+              <span className="method-icon" aria-hidden="true">↗</span>
+              <span>
+                <small>Phone (Alt)</small>
+                <strong>+91 99618 11148</strong>
+              </span>
+            </a>
             <a className="contact-method" href="tel:+914952306230">
               <span className="method-icon" aria-hidden="true">↗</span>
               <span>

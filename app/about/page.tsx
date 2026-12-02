@@ -69,8 +69,19 @@ export default function AboutPage() {
             Its work includes food distribution, healthcare assistance, medical equipment support, child healthcare aid and community welfare. Beneficiary services are provided free of charge and sustained through donations, volunteers and community participation.
           </p>
           <div className="registration-line">
-            <span>Registered as a charitable trust</span>
-            <strong>Reg. No. 189/17</strong>
+            <div>
+              <span>Registered as a charitable trust</span>
+              <div className="about-reg-chips">
+                <span>80G</span>
+                <span>12A</span>
+                <span>FCRA</span>
+                <span>NITI Aayog</span>
+                <span>LEI</span>
+                <span>PAN</span>
+                <span>TAN</span>
+              </div>
+            </div>
+            <strong>Reg. No. 189/2017</strong>
           </div>
         </div>
       </section>
@@ -100,9 +111,12 @@ export default function AboutPage() {
               <b>AROUND 2009</b>
             </div>
             <div className="timeline-copy">
-              <h3>Stopping to help</h3>
+              <h3>Before there was a trust</h3>
               <p>
-                Rani ran a business on SM Street, but on her way to work she often stopped to give food, water or money to hungry people and those living on the street.
+                Before there was a trust, there was Rani’s habit of stopping. Around 2009, Rani ran a business on SM Street in Kozhikode. On her way to work, she would notice handcart pullers and people sitting hungry near temples and churches.
+              </p>
+              <p>
+                She would get off the bus to buy them food, offer water, or give what money she had. She also made time to talk with children and people living on the streets. Helping became part of her everyday life.
               </p>
             </div>
             <div className="timeline-photo">
@@ -116,9 +130,15 @@ export default function AboutPage() {
               <b>A CALL FROM PALAYAM</b>
             </div>
             <div className="timeline-copy">
-              <h3>A mother needed care</h3>
+              <h3>A call from Palayam</h3>
               <p>
-                When a bedridden elderly woman had nowhere to go, Rani worked with local shopkeepers and a Social Justice Department officer to help secure her a place at a care home.
+                One day, a flower-shop owner near Mariamman Kovil contacted Rani about an elderly woman named Swami. The woman was bedridden in Beach Hospital and needed constant care. Her son, who worked at the flower shop, had no one else to help him.
+              </p>
+              <p>
+                Rani tried to find the woman a place in an existing care home, but several homes could not accept a bedridden resident who needed dedicated support. With a friend, Rani went to Yeshubhavan in Thamarassery. After the first refusal, she sought help from Social Justice Department officer Saramma Madam, whose letter helped secure the woman’s admission.
+              </p>
+              <p>
+                That experience stayed with Rani. She began thinking about the many other elderly people who had nowhere to go.
               </p>
             </div>
             <div className="timeline-photo">
@@ -129,12 +149,18 @@ export default function AboutPage() {
           <article className="timeline-item reveal">
             <div className="timeline-date">
               <span>03</span>
-              <b>THE FIRST HOME</b>
+              <b>PERSONAL SACRIFICE</b>
             </div>
             <div className="timeline-copy">
-              <h3>Making a place for mothers</h3>
+              <h3>A home built through personal sacrifice</h3>
               <p>
-                Rani sold her own gold, rented a house and welcomed 10–15 elderly women. When the home could no longer be sustained, she helped relocate the mothers safely to other homes.
+                Encouraged by Saramma Madam, Rani decided to start a home of her own. She sold her gold jewellery, rented a house, and welcomed around 10–15 elderly women, including people she had helped near local temples.
+              </p>
+              <p>
+                Caring for the women was demanding, and the costs were difficult to meet. Rani had entered the work with little knowledge of how to raise funds or approach government support. She kept the home running with her savings and the money her husband sent from abroad.
+              </p>
+              <p>
+                When the financial pressure became too great, she had to close it. With help from officers at the Medical College Police Station, the women were safely moved to other homes. The home closed, but Rani’s commitment to serving people did not.
               </p>
             </div>
             <div className="timeline-photo">
@@ -145,12 +171,24 @@ export default function AboutPage() {
           <article className="timeline-item timeline-item-offset reveal">
             <div className="timeline-date">
               <span>04</span>
-              <b>TALI TEMPLE · ANNADANAM</b>
+              <b>TALI TEMPLE · JAYANTHI</b>
             </div>
             <div className="timeline-copy">
-              <h3>A meal began a new chapter</h3>
+              <h3>The meal that started a new chapter</h3>
               <p>
-                After the home closed, food made available by Tali Temple brought Rani back to service. With two student volunteers, she served people waiting under the banyan tree. The next day, she cooked again.
+                After the home closed, Rani was carrying the sadness of having to stop that work. Then, on Sree Narayana Guru Jayanthi, Tali Temple contacted her about leftover food that could feed around 200 people. Some helpers were unsure where the food could be taken. Rani decided to bring it to people who were hungry.
+              </p>
+              <p>
+                She stood near the temple, unsure how she would serve the food. A saffron-clad man approached, and she offered him a meal on a piece of banana leaf. Rani remembers praying that not one grain of the temple food would be wasted. Soon afterwards, people from around Palayam began arriving. Two NSS students joined her, helped get plates, and together they served the gathering.
+              </p>
+              <p>
+                Rani saw that evening as a sign to begin again. The next day, she gathered rice, bought vegetables with money she had saved for her children’s school fees, cooked at home, and returned to the temple. She could afford to feed around 75 people that day.
+              </p>
+              <p>
+                The daily meal service grew from there. There were days when Rani worried about how to fund the next meal, and times when people questioned her for continuing despite the financial strain. But she remembers seeing the waiting crowd on a day she had decided not to bring food. Their hope and hunger changed her mind. She resolved to continue serving meals.
+              </p>
+              <p>
+                Today, Hearts and Hunger provides meals to around 70–100 people six days a week, excluding Sundays. The service began before the Trust’s official registration in 2017 and has continued for more than a decade.
               </p>
             </div>
             <div className="timeline-photo">
@@ -166,7 +204,10 @@ export default function AboutPage() {
             <div className="timeline-copy">
               <h3>A wider circle of care</h3>
               <p>
-                The food service continued. Volunteers and donors joined, and Aashritha Charitable Trust was formally registered in 2017. Today its work also includes medical equipment, child healthcare and community welfare.
+                As the work continued, volunteers and donors from different communities offered their time and support. Formally registered in 2017, the Trust’s work has grown beyond food distribution to include medical equipment for patients, treatment assistance for children, and community health initiatives.
+              </p>
+              <p>
+                Rani often describes Aashritha as a “trust stamped with the signature of God”—reflecting the moments when support arrives just as it is needed to help the next person.
               </p>
             </div>
             <div className="timeline-photo">
@@ -175,7 +216,7 @@ export default function AboutPage() {
           </article>
         </div>
 
-        <div className="about-quote section-pad">
+        <div className="about-quote section-pad reveal">
           <p>“A trust stamped with the signature of God.”</p>
           <span>Rani’s description of how support arrives when it is needed</span>
         </div>
@@ -185,7 +226,7 @@ export default function AboutPage() {
       <section className="mission-section section-pad" id="mission">
         <div className="mission-heading reveal">
           <p className="eyebrow">
-            <span className="eyebrow-dot"></span> Our mission
+            <span className="eyebrow-dot"></span> Future plans · Still to build
           </p>
           <h2>
             Three needs.
@@ -193,7 +234,7 @@ export default function AboutPage() {
             <em>One commitment.</em>
           </h2>
           <p>
-            To transform lives through sustainable humanitarian initiatives that address shelter, rehabilitation and food security.
+            To transform lives through sustainable humanitarian initiatives that address shelter, rehabilitation, and food security. These three spaces are planned initiatives not yet operating.
           </p>
         </div>
 
@@ -201,14 +242,14 @@ export default function AboutPage() {
           <article className="mission-pillar reveal">
             <span>01</span>
             <div>
-              <p>SHELTER</p>
+              <p>SHELTER · A HOME STILL TO BUILD</p>
               <h3>
-                Dignified care
+                Aashritha Ashrayalayam —
                 <br />
-                for elderly mothers
+                a permanent home for elderly mothers
               </h3>
               <p>
-                Establish a dedicated home with safe accommodation, nutritious food, healthcare, emotional support and a loving, family-like environment.
+                Aashritha currently supports around five to eight elderly women who are staying in a hostel. The Trust’s next dream is to acquire property in its own name and establish a permanent home welcoming around 10–35 women into a safe, loving environment with accommodation, nutritious food, healthcare, emotional support, and the comfort of family.
               </p>
             </div>
             <i aria-hidden="true">⌂</i>
@@ -217,14 +258,14 @@ export default function AboutPage() {
           <article className="mission-pillar reveal">
             <span>02</span>
             <div>
-              <p>REHABILITATION</p>
+              <p>REHABILITATION · PLANNED CENTRE</p>
               <h3>
-                Accessible therapy
+                Physiotherapy and
                 <br />
-                for children
+                rehabilitation centre
               </h3>
               <p>
-                Build a physiotherapy and rehabilitation centre with free or highly subsidised support for children with cerebral palsy, disabilities and physical challenges.
+                The Trust hopes to establish a physiotherapy and rehabilitation centre for children with cerebral palsy, disabilities, and other physical challenges. The goal is to make professional support free or highly subsidised for families who could not otherwise afford it.
               </p>
             </div>
             <i aria-hidden="true">↗</i>
@@ -233,14 +274,14 @@ export default function AboutPage() {
           <article className="mission-pillar reveal">
             <span>03</span>
             <div>
-              <p>FOOD SECURITY</p>
+              <p>FOOD SECURITY · PLANNED SHELTER</p>
               <h3>
-                Nutritious meals,
+                A dedicated
                 <br />
-                served with dignity
+                food shelter
               </h3>
               <p>
-                Strengthen daily food distribution and establish a dedicated shelter for hygienic preparation, storage and meal service.
+                Aashritha also plans to create a dedicated food distribution shelter with suitable facilities for preparation, storage, hygiene, and serving. This would strengthen the ongoing meal programme and help ensure food is shared consistently in a safe and dignified setting.
               </p>
             </div>
             <i aria-hidden="true">✳</i>
@@ -282,7 +323,7 @@ export default function AboutPage() {
           </h2>
         </div>
         <div className="page-cta-action reveal">
-          <p>Help make food, healthcare, rehabilitation and dignified shelter easier to reach.</p>
+          <p>From one meal to a wider circle of care, Aashritha continues because people choose to stand together. Every contribution helps keep support within reach and brings the Trust closer to a permanent home, accessible rehabilitation, and a dedicated place to serve meals. Help make charitable giving a part of everyone’s life.</p>
           <Link className="button button-blue" href="/contact">
             Connect with Aashritha <span aria-hidden="true">↗</span>
           </Link>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import JourneySection from '@/components/JourneySection';
+import ImpactStats from '@/components/ImpactStats';
 
 export default function HomePage() {
   return (
@@ -10,12 +11,18 @@ export default function HomePage() {
           <p className="eyebrow">
             <span className="eyebrow-dot"></span> A non-profit trust · Kozhikode, Kerala
           </p>
-          <h1 id="hero-title">
-            Care that
-            <br />
-            <em>reaches</em> people
-            <br />
-            where they are.
+          <h1 id="hero-title" data-text-depth="0.45">
+            <span className="hero-line-mask">
+              <span className="hero-line">Care that</span>
+            </span>
+            <span className="hero-line-mask">
+              <span className="hero-line">
+                <em>reaches</em> people
+              </span>
+            </span>
+            <span className="hero-line-mask">
+              <span className="hero-line">where they are.</span>
+            </span>
           </h1>
           <p className="hero-intro">
             Meals when there is hunger. The right equipment when illness changes a life. Support for children and families who need a helping hand.
@@ -28,14 +35,14 @@ export default function HomePage() {
               Meet the story <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <div className="hero-note">
+          <a className="hero-note" href="#registrations">
             <span className="note-line"></span>
             <span>
               Serving with compassion since 2009
               <br />
-              <small>Officially registered in 2017 · Reg. No. 189/17</small>
+              <small>Reg. No. 189/2017 · 80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</small>
             </span>
-          </div>
+          </a>
         </div>
 
         <div className="hero-visual" data-depth="0.08">
@@ -78,41 +85,88 @@ export default function HomePage() {
 
       {/* Impact Band */}
       <section className="impact-band" aria-label="Aashritha at a glance">
-        <div className="impact-inner">
-          <div className="impact-heading">
-            <span className="eyebrow eyebrow-light">Care in action</span>
-            <h2>
-              Small acts.
+        <ImpactStats />
+        <div className="impact-orb" aria-hidden="true"></div>
+      </section>
+
+      {/* Registrations & Legal Compliance */}
+      <section className="registrations-section section-pad" id="registrations" aria-labelledby="registrations-title">
+        <div className="registrations-header reveal">
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-dot"></span> Official Registrations &amp; Compliance
+            </p>
+            <h2 id="registrations-title">
+              Officially registered.
               <br />
-              <em>Steady presence.</em>
+              <em>Trusted &amp; accountable.</em>
             </h2>
           </div>
-          <div className="impact-stat">
-            <strong>70–100</strong>
-            <span>
-              people receive a meal
-              <br />
-              each service day
-            </span>
-          </div>
-          <div className="impact-stat">
-            <strong>Nearly ₹20L</strong>
-            <span>
-              in medical aid for children
-              <br />
-              over the past two years
-            </span>
-          </div>
-          <div className="impact-stat">
-            <strong>Across Kerala</strong>
-            <span>
-              medical equipment support,
-              <br />
-              now reaching Udupi too
-            </span>
+          <div className="reg-primary-badge">
+            <span className="reg-primary-label">Trust Registration</span>
+            <strong>Reg. No. 189/2017</strong>
+            <small>Registered Charitable Trust · Kozhikode, Kerala</small>
           </div>
         </div>
-        <div className="impact-orb" aria-hidden="true"></div>
+
+        <div className="registrations-grid">
+          <div className="reg-card reg-card-featured reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Tax Exemption</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>80G</strong>
+            <p>Eligible for tax-deductible donor contributions under Section 80G of the Income Tax Act.</p>
+          </div>
+          <div className="reg-card reg-card-featured reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Non-Profit Status</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>12A</strong>
+            <p>Registered under Section 12A of the Income Tax Act as a recognised charitable trust.</p>
+          </div>
+          <div className="reg-card reg-card-featured reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Global Support</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>FCRA</strong>
+            <p>Foreign Contribution Regulation Act registration for receiving international charitable aid.</p>
+          </div>
+          <div className="reg-card reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Government Portal</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>NITI Aayog</strong>
+            <p>Enrolled with NITI Aayog (NGO Darpan) for national transparency.</p>
+          </div>
+          <div className="reg-card reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Global Entity ID</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>LEI</strong>
+            <p>Legal Entity Identifier registered for verified financial compliance.</p>
+          </div>
+          <div className="reg-card reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Income Tax ID</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>PAN</strong>
+            <p>Permanent Account Number registered for statutory tax filings.</p>
+          </div>
+          <div className="reg-card reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Tax Deduction ID</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>TAN</strong>
+            <p>Tax Deduction and Collection Account Number registered.</p>
+          </div>
+        </div>
       </section>
 
       {/* Work / Programmes Section */}
@@ -146,7 +200,7 @@ export default function HomePage() {
                 <br />
                 and Hunger
               </h3>
-              <p>Nutritious food for around 70–100 people, six days a week. This daily service began before the Trust was formally registered.</p>
+              <p>Meals for around 70–100 people, Monday through Saturday. Rooted in a simple promise that began before the Trust was registered in 2017.</p>
               <Link href="/services#hearts-and-hunger" className="program-foot">
                 Meals served with dignity <span aria-hidden="true">↗</span>
               </Link>
@@ -165,7 +219,7 @@ export default function HomePage() {
                 <br />
                 of Life
               </h3>
-              <p>Free wheelchairs, air beds, oxygen concentrators and other essential equipment for patients and families who need them.</p>
+              <p>Free wheelchairs, air beds, oxygen concentrators, and other essential medical equipment across all districts of Kerala and now Udupi.</p>
               <Link href="/services#pulse-of-life" className="program-foot">
                 Across Kerala · Udupi <span aria-hidden="true">↗</span>
               </Link>
@@ -191,7 +245,7 @@ export default function HomePage() {
               <p className="program-kicker">Child healthcare</p>
               <h3>Little Lives</h3>
               <p>
-                Medical and surgical assistance for children under 10 from families facing financial hardship. The annual June–July programme has supported around 4–5 children each year.
+                Medical and surgical assistance for children under 10 from families facing financial hardship. Around four or five children are supported each year around June–July.
               </p>
               <Link href="/services#little-lives" className="program-foot">
                 Nearly ₹20 lakh over two years <span aria-hidden="true">↗</span>
@@ -211,7 +265,7 @@ export default function HomePage() {
                 <br />
                 Welfare
               </h3>
-              <p>Medical camps and local support that bring essential services closer to people. A recent eye-testing camp welcomed around 200 attendees.</p>
+              <p>Medical camps and local outreach—including a recent eye-testing camp for around 200 people—reaching vulnerable families, orphanages, and old-age homes.</p>
               <Link href="/services#community-welfare" className="program-foot">
                 Care, closer to home <span aria-hidden="true">↗</span>
               </Link>
@@ -230,7 +284,9 @@ export default function HomePage() {
       {/* Founder Quote */}
       <section className="founder-quote section-pad">
         <div className="quote-mark" aria-hidden="true">“</div>
-        <blockquote className="reveal">“No one should have to suffer without a meal.”</blockquote>
+        <blockquote className="reveal" data-text-depth="0.22">
+          “No one should have to suffer without a meal.”
+        </blockquote>
         <div className="quote-credit reveal">
           <span></span>
           <p>
@@ -270,7 +326,7 @@ export default function HomePage() {
               <br />
               Ashrayalayam
             </h3>
-            <p>A dedicated, self-owned home where elderly mothers can live with safety, nutritious food, healthcare and the feeling of family.</p>
+            <p>A planned permanent home in the Trust’s name to welcome around 10–35 elderly mothers with safe housing, nutritious food, healthcare, emotional support, and family.</p>
             <Link href="/about#vision" className="future-arrow" aria-hidden="true">↗</Link>
           </article>
 
@@ -283,7 +339,7 @@ export default function HomePage() {
               <br />
               and rehabilitation
             </h3>
-            <p>Free or highly subsidised therapy for children with cerebral palsy, disabilities and physical challenges, especially those from low-income families.</p>
+            <p>A planned physiotherapy and rehabilitation centre for children with cerebral palsy, disabilities, and physical challenges—free or highly subsidised for families in need.</p>
             <Link href="/about#vision" className="future-arrow" aria-hidden="true">↗</Link>
           </article>
 
@@ -296,13 +352,13 @@ export default function HomePage() {
               <br />
               share a meal
             </h3>
-            <p>A dedicated food shelter with facilities for hygienic preparation, storage and distribution—extending the daily meal service with dignity.</p>
+            <p>A planned food distribution shelter with dedicated facilities for preparation, storage, hygiene, and serving—strengthening the ongoing meal programme.</p>
             <Link href="/about#vision" className="future-arrow" aria-hidden="true">↗</Link>
           </article>
         </div>
 
         <p className="future-footnote reveal">
-          <span className="future-footnote-dot"></span> These are planned initiatives. The Trust currently supports 5–8 elderly mothers who are staying in a hostel.
+          <span className="future-footnote-dot"></span> These are planned initiatives not yet operating. Aashritha currently supports around 5–8 elderly women who are staying in a hostel.
         </p>
       </section>
 
@@ -312,12 +368,12 @@ export default function HomePage() {
           <p className="eyebrow eyebrow-light">
             <span className="eyebrow-dot"></span> Our vision
           </p>
-          <h2>
-            No mother without shelter.
-            <br />
-            No child denied rehabilitation.
-            <br />
-            No one left hungry.
+          <h2 className="vision-headline">
+            <span className="vision-line">No mother without shelter.</span>
+            <span className="vision-line">No child denied rehabilitation.</span>
+            <span className="vision-line">
+              <em>No one left hungry.</em>
+            </span>
           </h2>
           <p>
             We envision a compassionate, inclusive society where essential care and basic human needs are accessible to everyone, regardless of income or circumstance.
@@ -342,7 +398,7 @@ export default function HomePage() {
             <em>when we share it.</em>
           </h2>
           <p>
-            Every meal, every piece of equipment and every step towards a permanent home is made possible through people who choose to help. Speak with us about supporting a programme or volunteering.
+            From one meal to a wider circle of care, Aashritha continues because people choose to stand together. Every contribution helps keep support within reach and brings the Trust closer to a permanent home, accessible rehabilitation, and a dedicated place to serve meals.
           </p>
           <Link className="button button-blue" href="/contact">
             Start a conversation <span aria-hidden="true">↗</span>
@@ -359,6 +415,11 @@ export default function HomePage() {
             <a href="tel:+919496151579">
               <span>Call</span>
               <strong>+91 94961 51579</strong>
+              <i aria-hidden="true">↗</i>
+            </a>
+            <a href="tel:+919961811148">
+              <span>Phone</span>
+              <strong>+91 99618 11148</strong>
               <i aria-hidden="true">↗</i>
             </a>
             <a href="tel:+914952306230">

@@ -75,9 +75,9 @@ export default function ServicesPage() {
               <br />
               and Hunger
             </h2>
-            <p className="service-lead">A meal, offered consistently, can make the whole day feel different.</p>
+            <p className="service-lead">A person facing hunger should be able to receive a meal with dignity.</p>
             <p>
-              Aashritha distributes meals to around 70–100 people six days a week, excluding Sundays. The food service began before the Trust was formally registered in 2017 and continues as one of its central commitments.
+              Around 70–100 people receive meals on each service day, Monday through Saturday. This work began before Aashritha was formally registered in 2017 and is rooted in a simple promise: a person facing hunger should be able to receive a meal with dignity.
             </p>
             <div className="service-fact">
               <strong>70–100</strong>
@@ -110,7 +110,7 @@ export default function ServicesPage() {
             </h2>
             <p className="service-lead">The right equipment can help a patient return to comfort and independence.</p>
             <p>
-              Patients and families can contact the Trust for free medical equipment, including wheelchairs, air beds and oxygen concentrators. Support has reached all districts of Kerala and recently extended to Udupi.
+              Aashritha provides essential medical equipment free of charge to patients and families who need it. Support includes wheelchairs, air beds, oxygen concentrators, and other equipment, depending on need and availability. The Trust has reached all districts of Kerala and has recently extended equipment support to Udupi.
             </p>
             <div className="service-tags">
               <span>Wheelchairs</span>
@@ -146,7 +146,7 @@ export default function ServicesPage() {
             <h2>Little Lives</h2>
             <p className="service-lead">Medical and surgical assistance for children under 10 from families facing financial hardship.</p>
             <p>
-              Little Lives shares treatment support through an annual programme around the Trust’s June–July anniversary. In each recent annual round, around four or five children have received assistance.
+              Little Lives provides medical and surgical assistance for children under 10 from families facing financial hardship. The annual support programme is held around the Trust’s June–July anniversary. In recent years, around four or five children have received assistance each year, with close to ₹20 lakh provided over two years.
             </p>
             <div className="service-fact">
               <strong>Nearly ₹20 lakh</strong>
@@ -179,7 +179,7 @@ export default function ServicesPage() {
             </h2>
             <p className="service-lead">Local outreach brings essential services closer to people’s everyday lives.</p>
             <p>
-              The Trust organises medical camps and community welfare initiatives. A recent eye-testing camp welcomed around 200 attendees. Outreach also includes underprivileged families, tribal communities, orphanages, old-age homes and persons with disabilities.
+              Aashritha organises medical camps and other community initiatives. A recent eye-testing camp welcomed around 200 people. Its wider outreach includes underprivileged families, tribal communities, orphanages, old-age homes, and persons with disabilities.
             </p>
             <div className="service-fact">
               <strong>~200</strong>
@@ -207,25 +207,25 @@ export default function ServicesPage() {
             <br />
             <em>spaces for care.</em>
           </h2>
-          <p>These are future plans, distinct from the Trust’s active programmes today.</p>
+          <p>These are planned initiatives still to be built, distinct from the Trust’s active programmes today. Aashritha currently supports around 5–8 elderly women who are staying in a hostel.</p>
         </div>
         <div className="service-future-list">
-          <Link href="/about#vision" className="future-link-card reveal">
+          <Link href="/about#mission" className="future-link-card reveal">
             <span>01</span>
             <strong>Aashritha Ashrayalayam</strong>
-            <small>A permanent home for elderly mothers</small>
+            <small>A home still to build — planned permanent shelter for 10–35 elderly mothers</small>
             <i aria-hidden="true">↗</i>
           </Link>
-          <Link href="/about#vision" className="future-link-card reveal">
+          <Link href="/about#mission" className="future-link-card reveal">
             <span>02</span>
-            <strong>Physiotherapy and rehabilitation</strong>
-            <small>Accessible services for children with disabilities</small>
+            <strong>Physiotherapy and rehabilitation centre</strong>
+            <small>Planned free or highly subsidised therapy for children with disabilities</small>
             <i aria-hidden="true">↗</i>
           </Link>
-          <Link href="/about#vision" className="future-link-card reveal">
+          <Link href="/about#mission" className="future-link-card reveal">
             <span>03</span>
-            <strong>Community food shelter</strong>
-            <small>Safe preparation and dignified meal service</small>
+            <strong>A dedicated food shelter</strong>
+            <small>Planned facilities for hygienic preparation, storage, and dignified meal service</small>
             <i aria-hidden="true">↗</i>
           </Link>
         </div>
@@ -244,7 +244,7 @@ export default function ServicesPage() {
           </h2>
         </div>
         <div className="page-cta-action reveal">
-          <p>Speak with Aashritha about a programme, volunteer opportunity or partnership.</p>
+          <p>From one meal to a wider circle of care, Aashritha continues because people choose to stand together. Help make charitable giving a part of everyone’s life.</p>
           <Link className="button button-blue" href="/contact">
             Contact the Trust <span aria-hidden="true">↗</span>
           </Link>
