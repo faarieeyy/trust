@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
 import ContactForm from '@/components/ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Aashritha | Get in touch',
+  title: 'Contact Aashritha | Enquiries, Volunteering & CSR',
   description:
-    'Contact Aashritha Charitable Trust in Kozhikode about programme support, medical equipment, volunteering or partnerships.',
+    'Contact Aashritha Charitable Trust in Kozhikode for donor enquiries, volunteer registration, CSR partnerships, WhatsApp, and directions.',
 };
 
 export default function ContactPage() {
@@ -23,14 +25,17 @@ export default function ContactPage() {
             <em>conversation.</em>
           </h1>
           <p>
-            Contact Aashritha to ask about a programme, request information on medical equipment, volunteer or explore a partnership.
+            Reach Aashritha for donor enquiries, volunteer registration, CSR partnerships, or medical equipment support.
           </p>
           <div className="contact-hero-links">
-            <a href="tel:+919496151579">
-              Call the Trust <span aria-hidden="true">↗</span>
+            <a href="https://wa.me/919496151579" target="_blank" rel="noreferrer">
+              WhatsApp us <span aria-hidden="true">↗</span>
             </a>
-            <a href="mailto:aashrithahealth@gmail.com">
-              Write an email <span aria-hidden="true">↗</span>
+            <Link href="/donate">
+              Donate online <span aria-hidden="true">↗</span>
+            </Link>
+            <a href="#inquiry">
+              Enquiry forms <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -55,7 +60,7 @@ export default function ContactPage() {
             to <em>listen.</em>
           </h2>
           <p className="contact-details-intro">
-            For programme enquiries, medical equipment support, volunteering or collaborations, contact the Trust directly.
+            For donor enquiries, volunteering, CSR collaborations, or equipment assistance, reach us directly by phone, WhatsApp, or email.
           </p>
           <div className="contact-methods">
             <a className="contact-method" href="tel:+919496151579">
@@ -79,6 +84,13 @@ export default function ContactPage() {
                 <strong>0495 2306230</strong>
               </span>
             </a>
+            <a className="contact-method" href="https://wa.me/919496151579" target="_blank" rel="noreferrer">
+              <span className="method-icon method-icon-wa" aria-hidden="true">💬</span>
+              <span>
+                <small>WhatsApp</small>
+                <strong>Chat with Aashritha (+91 94961 51579)</strong>
+              </span>
+            </a>
             <a className="contact-method" href="mailto:aashrithahealth@gmail.com">
               <span className="method-icon" aria-hidden="true">↗</span>
               <span>
@@ -100,11 +112,14 @@ export default function ContactPage() {
           </div>
 
           <div className="contact-social">
-            <a href="https://www.instagram.com/ashrithacharitable/" target="_blank" rel="noreferrer">
-              Instagram <span>↗</span>
+            <a href="https://wa.me/919496151579" target="_blank" rel="noreferrer">
+              WhatsApp <span>↗</span>
             </a>
             <a href="https://www.facebook.com/share/1FQ4zLbxni/" target="_blank" rel="noreferrer">
               Facebook <span>↗</span>
+            </a>
+            <a href="https://www.instagram.com/ashrithacharitable/" target="_blank" rel="noreferrer">
+              Instagram <span>↗</span>
             </a>
             <a href="https://aashrithahealth.org" target="_blank" rel="noreferrer">
               Website <span>↗</span>
@@ -112,8 +127,41 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Interactive React Contact Form */}
-        <ContactForm />
+        {/* Interactive Multi-Tab Form: Donor Enquiry / Volunteer Registration / CSR Partnership */}
+        <Suspense fallback={<div className="contact-form-panel">Loading form…</div>}>
+          <ContactForm />
+        </Suspense>
+      </section>
+
+      {/* Google Maps Location Section */}
+      <section className="contact-map-section section-pad" aria-labelledby="map-title">
+        <div className="contact-map-head reveal">
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-dot"></span> Location · Palayam, Kozhikode
+            </p>
+            <h2 id="map-title">
+              Find us in <em>Kozhikode.</em>
+            </h2>
+          </div>
+          <a
+            className="button button-blue"
+            href="https://www.google.com/maps/search/?api=1&query=Vellariyil+Garden+Building+Palayam+Kozhikode+673002+Kerala"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open in Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="contact-map-frame reveal">
+          <iframe
+            title="Aashritha Charitable Trust location on Google Maps"
+            src="https://maps.google.com/maps?q=Palayam,+Kozhikode,+Kerala+673002&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          ></iframe>
+        </div>
       </section>
 
       {/* Equipment Prompt */}

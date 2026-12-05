@@ -1,85 +1,213 @@
 import Link from 'next/link';
 import JourneySection from '@/components/JourneySection';
 import ImpactStats from '@/components/ImpactStats';
+import OpeningHero from '@/components/OpeningHero';
+import GalleryShowcase from '@/components/GalleryShowcase';
+import { getExtraGalleryItems } from '@/lib/extraGallery';
 
 export default function HomePage() {
   return (
     <main>
-      {/* Hero */}
-      <section className="hero section-pad" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="eyebrow-dot"></span> A non-profit trust · Kozhikode, Kerala
-          </p>
-          <h1 id="hero-title" data-text-depth="0.45">
-            <span className="hero-line-mask">
-              <span className="hero-line">Care that</span>
-            </span>
-            <span className="hero-line-mask">
-              <span className="hero-line">
-                <em>reaches</em> people
-              </span>
-            </span>
-            <span className="hero-line-mask">
-              <span className="hero-line">where they are.</span>
-            </span>
-          </h1>
-          <p className="hero-intro">
-            Meals when there is hunger. The right equipment when illness changes a life. Support for children and families who need a helping hand.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-blue" href="/services">
-              Explore our work <span aria-hidden="true">↓</span>
-            </Link>
-            <Link className="text-link" href="/about#journey">
-              Meet the story <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <a className="hero-note" href="#registrations">
-            <span className="note-line"></span>
-            <span>
-              Serving with compassion since 2009
-              <br />
-              <small>Reg. No. 189/2017 · 80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</small>
-            </span>
-          </a>
+      {/* Scroll-Scrubbed Opening Video Hero */}
+      <OpeningHero />
+
+      {/* Hero (Reference-inspired Centered Editorial + Organic Blob Photo) */}
+      <section className="home-ref-hero section-pad" id="main-hero" aria-labelledby="hero-title">
+        {/* Left & Right Hand-Drawn Blue Scribbles */}
+        <div className="hero-scribble hero-scribble-tl" aria-hidden="true">
+          <span className="scribble-note">Serving since 2009</span>
+          <svg viewBox="0 0 140 90" fill="none">
+            <path d="M18 16 C 48 6, 72 34, 52 46 C 36 55, 28 36, 48 30 C 76 22, 102 44, 122 68" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M110 68 L 124 70 L 121 55" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
 
-        <div className="hero-visual" data-depth="0.08">
-          <div className="hero-image-wrap">
-            <img
-              src="/assets/hero-care.webp"
-              alt="Rani with elderly women supported by Aashritha"
-              fetchPriority="high"
-            />
-            <div className="image-caption">
-              <span className="caption-mark">A</span>
-              <span>
-                Care is built
-                <br />
-                one relationship at a time.
-              </span>
+        <div className="hero-scribble hero-scribble-tr" aria-hidden="true">
+          <svg viewBox="0 0 130 95" fill="none">
+            <path d="M62 28 C 62 18, 48 14, 42 24 C 36 14, 22 18, 22 28 C 22 42, 42 54, 42 54 C 42 54, 62 42, 62 28 Z" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M84 18 L 88 28 L 98 24 M94 42 L 106 44 M78 52 L 86 60" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M16 74 Q 58 64 114 78" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="4 6" />
+          </svg>
+          <span className="scribble-note">100% free care</span>
+        </div>
+
+        <div className="hero-scribble hero-scribble-bl" aria-hidden="true">
+          <svg viewBox="0 0 120 110" fill="none">
+            <path d="M22 86 C 18 54, 46 44, 56 64 C 66 84, 38 96, 30 72 C 20 44, 62 18, 98 28" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="102" cy="28" r="4" stroke="currentColor" strokeWidth="2" />
+            <path d="M16 26 L 24 26 M20 22 L 20 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <span className="scribble-note">Meals · Medical aid</span>
+        </div>
+
+        <div className="hero-scribble hero-scribble-br" aria-hidden="true">
+          <span className="scribble-note">14 districts · Kerala</span>
+          <svg viewBox="0 0 130 100" fill="none">
+            <path d="M16 32 Q 36 14 56 32 T 96 32 T 118 26" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M36 62 C 58 50, 88 54, 102 74" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+            <path d="M90 74 L 103 76 L 100 62" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+
+        <div className="home-ref-hero-head">
+          <h1 id="hero-title">
+            CARE THAT REACHES
+            <br />
+            <em>PEOPLE EVERYWHERE</em>
+          </h1>
+          <div className="home-ref-hero-cta-wrap">
+            <Link className="home-ref-pill" href="/donate">
+              SUPPORT AASHRITHA
+            </Link>
+          </div>
+        </div>
+
+        <div className="home-ref-blob-stage">
+          <svg
+            className="home-ref-blob-svg"
+            viewBox="0 0 1200 540"
+            role="img"
+            aria-label="Rani with elderly women supported by Aashritha Charitable Trust"
+          >
+            <defs>
+              <clipPath id="home-hero-blob" clipPathUnits="userSpaceOnUse">
+                <path d="M 65 95 C 190 15, 390 135, 600 95 C 810 55, 1020 -15, 1140 85 C 1205 140, 1190 365, 1120 455 C 1025 565, 815 470, 605 505 C 395 540, 195 565, 75 455 C -5 380, -10 145, 65 95 Z" />
+              </clipPath>
+            </defs>
+            <g clipPath="url(#home-hero-blob)">
+              <image
+                href="/assets/hero-care.webp"
+                x="0"
+                y="0"
+                width="1200"
+                height="540"
+                preserveAspectRatio="xMidYMin slice"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div className="home-ref-hero-foot">
+          <span>Serving with compassion since 2009 · Reg. No. 189/2017</span>
+          <span>80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</span>
+        </div>
+      </section>
+
+      {/* 4x2 Checkerboard Programmes Grid (Reference-inspired) */}
+      <section className="home-checker-section section-pad" id="work" aria-labelledby="work-title">
+        <div className="home-checker-head">
+          <h2 id="work-title">Our Programmes</h2>
+          <p>
+            At Aashritha Charitable Trust, everyone deserves access to basic necessities, healthcare, dignity and a better quality of life—free of charge.
+          </p>
+          <Link className="home-checker-btn" href="/services">
+            Explore all <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+
+        <div className="home-checker-grid">
+          {/* 1: Stat Card */}
+          <Link href="/services#pulse-of-life" className="checker-card checker-stat">
+            <span className="checker-label">Pulse of Life</span>
+            <p className="checker-desc">Free wheelchairs, hospital beds, airbeds, oxygen concentrators &amp; BiPAP across Kerala.</p>
+            <div className="checker-metric">
+              <strong>100s+</strong>
+              <small>Equipments Delivered</small>
+            </div>
+          </Link>
+
+          {/* 2: Photo Card */}
+          <Link href="/services#pulse-of-life" className="checker-card checker-photo">
+            <img src="/assets/equipment-support.webp" alt="Free medical equipment distribution across Kerala" loading="lazy" />
+          </Link>
+
+          {/* 3: Stat Card */}
+          <Link href="/services#hearts-and-hunger" className="checker-card checker-stat">
+            <span className="checker-label">Hearts &amp; Hunger</span>
+            <p className="checker-desc">Freshly prepared daily meals for homeless people and street dwellers since 2017.</p>
+            <div className="checker-metric">
+              <strong>150+</strong>
+              <small>Daily Meals Served</small>
+            </div>
+          </Link>
+
+          {/* 4: Photo Card */}
+          <Link href="/services#hearts-and-hunger" className="checker-card checker-photo">
+            <img src="/assets/meal-service.webp" alt="Hearts and Hunger daily meal service" loading="lazy" />
+          </Link>
+
+          {/* 5: Photo Card */}
+          <Link href="/services#aashrayalayam" className="checker-card checker-photo">
+            <img src="/assets/gallery/banyan-tree-care.webp" alt="Aashritha supporting abandoned elderly mothers" loading="lazy" />
+          </Link>
+
+          {/* 6: Stat Card */}
+          <Link href="/services#little-lives" className="checker-card checker-stat">
+            <span className="checker-label">Little Lives</span>
+            <p className="checker-desc">Critical medical and surgical assistance for underprivileged children in need.</p>
+            <div className="checker-metric">
+              <strong>₹20L+</strong>
+              <small>Child Medical Aid</small>
+            </div>
+          </Link>
+
+          {/* 7: Photo Card */}
+          <Link href="/services#rehabilitation-support" className="checker-card checker-photo">
+            <img src="/assets/gallery/walker-handover.webp" alt="Healthcare and rehabilitation support" loading="lazy" />
+          </Link>
+
+          {/* 8: Stat Card */}
+          <Link href="/services#community-welfare" className="checker-card checker-stat">
+            <span className="checker-label">Community Welfare</span>
+            <p className="checker-desc">School kits, medical camps, rehabilitation &amp; support for vulnerable families.</p>
+            <div className="checker-metric">
+              <strong>14</strong>
+              <small>Districts Reached</small>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Split Locations + Donate Today Showcase (Reference-inspired) */}
+      <section className="home-split-section section-pad">
+        <div className="home-split-col">
+          <h2>Locations</h2>
+          <div className="home-map-card">
+            <div className="home-map-grid" aria-hidden="true">
+              <span className="map-pin" style={{ left: '22%', top: '34%' }}></span>
+              <span className="map-pin" style={{ left: '48%', top: '24%' }}></span>
+              <span className="map-pin" style={{ left: '66%', top: '42%' }}></span>
+              <span className="map-pin" style={{ left: '38%', top: '56%' }}></span>
+            </div>
+            <div className="home-map-copy">
+              <strong>Kozhikode / Across Kerala</strong>
+              <p>Rooted in Palayam, Kozhikode—delivering medical equipment across all 14 districts of Kerala and extending support to Udupi.</p>
             </div>
           </div>
-          <div className="orbit orbit-one" aria-hidden="true"></div>
-          <div className="orbit orbit-two" aria-hidden="true"></div>
-          <div className="floating-stamp">
-            <span>
-              Care
-              <br />
-              with
-              <br />
-              dignity
-            </span>
-            <b aria-hidden="true">✳</b>
-          </div>
-          <div className="hero-side-label">AASHRITHA · KOZHIKODE · KERALA</div>
         </div>
 
-        <div className="hero-bottom">
-          <span>Scroll to discover</span>
-          <span className="scroll-cue" aria-hidden="true">↓</span>
-          <span className="hero-bottom-right">Making charitable giving a part of everyone’s life</span>
+        <div className="home-split-col">
+          <h2>Testimonials &amp; Support</h2>
+          <div className="home-invest-card">
+            <div className="home-invest-title">
+              STAND
+              <br />
+              WITH US
+              <br />
+              TODAY
+            </div>
+            <p className="home-invest-quote">
+              “No one should have to suffer without a meal.” — Rani, Founder
+            </p>
+            <div className="home-invest-actions">
+              <Link className="button button-yellow" href="/donate">
+                Donate online <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="home-invest-link" href="/about">
+                Read Rani’s story ↗
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -174,7 +302,7 @@ export default function HomePage() {
         <div className="section-heading reveal">
           <div>
             <p className="eyebrow">
-              <span className="eyebrow-dot"></span> What we do today
+              <span className="eyebrow-dot"></span> Our Services &amp; Programmes
             </p>
             <h2 id="work-title">
               Practical help.
@@ -183,34 +311,15 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="section-lede">
-            Every initiative starts with a simple belief: essential care should be within reach, whatever a person can afford.
+            At Aashritha Charitable Trust, we believe that everyone deserves access to basic necessities, healthcare, dignity and a better quality of life, regardless of their financial circumstances.
           </p>
         </div>
 
         <div className="program-grid">
-          <article className="program-card program-meals reveal" data-depth="0.04">
+          <article className="program-card program-equipment reveal" data-depth="0.04">
             <div className="program-image">
-              <img src="/assets/meal-service.webp" alt="Aashritha volunteers sharing food with community members" loading="lazy" />
-              <span className="program-index">01 / DAILY</span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Food security</p>
-              <h3>
-                Hearts
-                <br />
-                and Hunger
-              </h3>
-              <p>Meals for around 70–100 people, Monday through Saturday. Rooted in a simple promise that began before the Trust was registered in 2017.</p>
-              <Link href="/services#hearts-and-hunger" className="program-foot">
-                Meals served with dignity <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-
-          <article className="program-card program-equipment reveal" data-depth="0.05">
-            <div className="program-image">
-              <img src="/assets/equipment-support.webp" alt="Community members receiving mobility equipment" loading="lazy" />
-              <span className="program-index">02 / HEALTH</span>
+              <img src="/assets/equipment-support.webp" alt="Community members receiving free medical equipment" loading="lazy" />
+              <span className="program-index">01 / HEALTH</span>
             </div>
             <div className="program-copy">
               <p className="program-kicker">Medical equipment</p>
@@ -219,9 +328,28 @@ export default function HomePage() {
                 <br />
                 of Life
               </h3>
-              <p>Free wheelchairs, air beds, oxygen concentrators, and other essential medical equipment across all districts of Kerala and now Udupi.</p>
+              <p>Free medical equipment distribution for financially disadvantaged patients across Kerala, including wheelchairs, air beds and oxygen concentrators.</p>
               <Link href="/services#pulse-of-life" className="program-foot">
-                Across Kerala · Udupi <span aria-hidden="true">↗</span>
+                Across Kerala <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="program-card program-meals reveal" data-depth="0.05">
+            <div className="program-image">
+              <img src="/assets/meal-service.webp" alt="Aashritha volunteers sharing daily meals with people in need" loading="lazy" />
+              <span className="program-index">02 / SINCE 2017</span>
+            </div>
+            <div className="program-copy">
+              <p className="program-kicker">Food security</p>
+              <h3>
+                Hearts
+                <br />
+                and Hunger
+              </h3>
+              <p>Daily food distribution for homeless people, street dwellers and individuals experiencing hunger. This initiative has been operating since 2017.</p>
+              <Link href="/services#hearts-and-hunger" className="program-foot">
+                Meals served with dignity <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </article>
@@ -238,34 +366,72 @@ export default function HomePage() {
               </span>
               <span className="little-spark">✳</span>
               <span className="little-number">
-                10<span> & under</span>
+                10<span> &amp; under</span>
               </span>
             </div>
             <div className="program-copy">
               <p className="program-kicker">Child healthcare</p>
               <h3>Little Lives</h3>
               <p>
-                Medical and surgical assistance for children under 10 from families facing financial hardship. Around four or five children are supported each year around June–July.
+                Medical and surgical assistance for underprivileged children, particularly those requiring critical medical interventions.
               </p>
               <Link href="/services#little-lives" className="program-foot">
-                Nearly ₹20 lakh over two years <span aria-hidden="true">↗</span>
+                Critical child medical aid <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </article>
 
           <article className="program-card program-community reveal" data-depth="0.05">
             <div className="program-image">
-              <img src="/assets/medical-camp.webp" alt="A community eye-testing camp in progress" loading="lazy" />
-              <span className="program-index">04 / COMMUNITY</span>
+              <img src="/assets/gallery/banyan-tree-care.webp" alt="Aashritha supporting elderly mothers with care and dignity" loading="lazy" />
+              <span className="program-index">04 / ELDER CARE</span>
             </div>
             <div className="program-copy">
-              <p className="program-kicker">Health camps and outreach</p>
+              <p className="program-kicker">Shelter &amp; dignity</p>
               <h3>
-                Community
+                Aashritha’s
                 <br />
-                Welfare
+                Aashrayalayam
               </h3>
-              <p>Medical camps and local outreach—including a recent eye-testing camp for around 200 people—reaching vulnerable families, orphanages, and old-age homes.</p>
+              <p>Care, accommodation, food, clothing and essential support for destitute and abandoned elderly mothers.</p>
+              <Link href="/services#aashrayalayam" className="program-foot">
+                Care for elderly mothers <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="program-card program-equipment reveal" data-depth="0.04">
+            <div className="program-image">
+              <img src="/assets/gallery/walker-handover.webp" alt="Rehabilitation and mobility assistance for patients and persons with disabilities" loading="lazy" />
+              <span className="program-index">05 / REHAB</span>
+            </div>
+            <div className="program-copy">
+              <p className="program-kicker">Rehabilitation</p>
+              <h3>
+                Healthcare &amp;
+                <br />
+                Rehabilitation Support
+              </h3>
+              <p>Assistance for children with cerebral palsy, persons with disabilities and individuals requiring medical and rehabilitation support.</p>
+              <Link href="/services#rehabilitation-support" className="program-foot">
+                Dignified therapy &amp; care <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="program-card program-community reveal" data-depth="0.05">
+            <div className="program-image">
+              <img src="/assets/gallery/elder-ration-kit.webp" alt="Distribution of essential kits and community welfare support" loading="lazy" />
+              <span className="program-index">06 / COMMUNITY</span>
+            </div>
+            <div className="program-copy">
+              <p className="program-kicker">Outreach &amp; relief</p>
+              <h3>
+                Community Welfare
+                <br />
+                Initiatives
+              </h3>
+              <p>Educational assistance, essential kits, humanitarian relief and support for vulnerable families across Kerala.</p>
               <Link href="/services#community-welfare" className="program-foot">
                 Care, closer to home <span aria-hidden="true">↗</span>
               </Link>
@@ -297,6 +463,9 @@ export default function HomePage() {
         </div>
         <div className="quote-aside">A promise that became a daily practice.</div>
       </section>
+
+      {/* Field Gallery */}
+      <GalleryShowcase mode="home" extraItems={getExtraGalleryItems()} />
 
       {/* Future Section */}
       <section className="future-section section-pad" id="future" aria-labelledby="future-title">
@@ -400,9 +569,17 @@ export default function HomePage() {
           <p>
             From one meal to a wider circle of care, Aashritha continues because people choose to stand together. Every contribution helps keep support within reach and brings the Trust closer to a permanent home, accessible rehabilitation, and a dedicated place to serve meals.
           </p>
-          <Link className="button button-blue" href="/contact">
-            Start a conversation <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="connect-actions">
+            <Link className="button button-blue" href="/donate">
+              Donate online <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="text-link" href="/contact?tab=volunteer#inquiry">
+              Volunteer <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="text-link" href="/contact?tab=csr#inquiry">
+              CSR partnership <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
 
         <div className="connect-card reveal">

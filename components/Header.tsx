@@ -15,12 +15,13 @@ export default function Header() {
   return (
     <header className="site-header" id="top">
       <Link href="/" className="brand" aria-label="Aashritha Charitable Trust home" onClick={closeMenu}>
-        <img src="/assets/aashritha-logo.png" alt="Aashritha Logo" width={52} height={52} />
+        <img src="/assets/aashritha-logo.png" alt="Aashritha Logo" width={36} height={36} />
         <span className="brand-copy">
           <strong>Aashritha</strong>
-          <small>Charitable Trust · Kozhikode</small>
         </span>
       </Link>
+
+      <span className="nav-divider" aria-hidden="true"></span>
 
       <button
         className="menu-toggle"
@@ -59,12 +60,28 @@ export default function Header() {
           Services
         </Link>
         <Link
+          href="/gallery"
+          className={pathname === '/gallery' ? 'is-current' : ''}
+          aria-current={pathname === '/gallery' ? 'page' : undefined}
+          onClick={closeMenu}
+        >
+          Gallery
+        </Link>
+        <Link
           href="/contact"
-          className={`nav-cta ${pathname === '/contact' ? 'is-current' : ''}`}
+          className={pathname === '/contact' ? 'is-current' : ''}
           aria-current={pathname === '/contact' ? 'page' : undefined}
           onClick={closeMenu}
         >
-          Contact <span aria-hidden="true">↗</span>
+          Contact
+        </Link>
+        <Link
+          href="/donate"
+          className={`nav-cta ${pathname === '/donate' ? 'is-current' : ''}`}
+          aria-current={pathname === '/donate' ? 'page' : undefined}
+          onClick={closeMenu}
+        >
+          Donate Now
         </Link>
       </nav>
     </header>

@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="site-footer-wrap">
       <div className="footer-backdrop" aria-hidden="true">
         <img
-          src="/assets/footer-community.jpg"
+          src="/assets/footer-community.webp"
           alt=""
           className="footer-backdrop-img"
           loading="lazy"
@@ -37,7 +37,11 @@ export default function Footer() {
             <li><Link href="/">Home</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/services">Services</Link></li>
-            <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/gallery">Gallery</Link></li>
+            <li><Link href="/donate">Donate Online</Link></li>
+            <li><Link href="/contact">Contact &amp; Forms</Link></li>
+            <li><Link href="/contact?tab=volunteer#inquiry">Volunteer</Link></li>
+            <li><Link href="/contact?tab=csr#inquiry">CSR Partnership</Link></li>
           </ul>
         </nav>
 
@@ -51,11 +55,14 @@ export default function Footer() {
             <li className="footer-address">Vellariyil Garden Building, 2nd Floor, Palayam, Kozhikode 673002</li>
           </ul>
           <div className="footer-social">
-            <a href="https://www.instagram.com/ashrithacharitable/" target="_blank" rel="noreferrer">
-              Instagram ↗
+            <a href="https://wa.me/919496151579" target="_blank" rel="noreferrer">
+              WhatsApp ↗
             </a>
             <a href="https://www.facebook.com/share/1FQ4zLbxni/" target="_blank" rel="noreferrer">
               Facebook ↗
+            </a>
+            <a href="https://www.instagram.com/ashrithacharitable/" target="_blank" rel="noreferrer">
+              Instagram ↗
             </a>
             <a href="https://aashrithahealth.org" target="_blank" rel="noreferrer">
               Website ↗

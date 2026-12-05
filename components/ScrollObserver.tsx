@@ -8,7 +8,17 @@ export default function ScrollObserver() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const revealItems = document.querySelectorAll('.reveal');
+    const autoRevealSelectors =
+      '.reveal, .checker-card, .home-map-card, .home-invest-card, .gallery-stat-card, .gallery-bento .gallery-card, .roadmap-card, .roadmap-orb-photo, .contact-method';
+    const revealItems = document.querySelectorAll(autoRevealSelectors);
+
+    revealItems.forEach((node, index) => {
+      const el = node as HTMLElement;
+      if (!el.classList.contains('reveal')) {
+        el.classList.add('anim-fade-up');
+        el.style.transitionDelay = `${(index % 4) * 70}ms`;
+      }
+    });
 
     if ('IntersectionObserver' in window && !reduceMotion) {
       const observer = new IntersectionObserver(
@@ -20,7 +30,7 @@ export default function ScrollObserver() {
             }
           });
         },
-        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
       );
       revealItems.forEach((item) => observer.observe(item));
 
@@ -57,7 +67,7 @@ export default function ScrollObserver() {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          if (window.innerWidth > 760) {
+          if (window.innerWidth > 760 && document.documentElement.dataset.introPhase !== 'video') {
             document.querySelectorAll('[data-depth]').forEach((elem) => {
               const element = elem as HTMLElement;
               if (element.dataset.tilting === 'true') return;
@@ -96,7 +106,7 @@ export default function ScrollObserver() {
 
     if (canHover) {
       const tiltTargets = document.querySelectorAll(
-        '.program-card, .reg-card, .reg-primary-badge, .future-card, .connect-card, .contact-form-panel, .impact-stat, .service-detail-image, .timeline-photo, .hero-visual, .subpage-visual, .contact-hero-visual'
+        '.program-card, .checker-card, .home-map-card, .home-invest-card, .gallery-stat-card, .roadmap-card, .reg-card, .reg-primary-badge, .future-card, .connect-card, .contact-form-panel, .impact-stat, .service-detail-image, .timeline-photo, .hero-visual, .subpage-visual, .contact-hero-visual'
       );
 
       tiltTargets.forEach((node) => {

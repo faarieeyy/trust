@@ -4,6 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ScrollProgress from '@/components/ScrollProgress';
 import ScrollObserver from '@/components/ScrollObserver';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
+import PageTransition from '@/components/PageTransition';
 
 export const metadata: Metadata = {
   title: 'Aashritha Charitable Trust | Care that reaches',
@@ -32,8 +34,9 @@ export default function RootLayout({
       <body>
         <ScrollProgress />
         <Header />
-        {children}
+        <PageTransition>{children}</PageTransition>
         <Footer />
+        <WhatsAppFloat />
         <ScrollObserver />
       </body>
     </html>
