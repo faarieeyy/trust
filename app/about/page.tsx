@@ -7,6 +7,52 @@ export const metadata: Metadata = {
     'Meet the founder and explore the roadmap, journey, mission and vision of Aashritha Charitable Trust in Kozhikode, Kerala.',
 };
 
+const BLOB_PATH =
+  'M 64 26 C 98 -2, 134 14, 150 50 C 166 86, 218 68, 250 100 C 282 132, 266 174, 240 198 C 216 220, 246 266, 210 276 C 176 286, 152 246, 120 240 C 82 234, 42 252, 20 220 C -2 188, 26 154, 20 116 C 14 78, 30 54, 64 26 Z';
+
+function RoadmapBlobPhoto({
+  id,
+  src,
+  alt,
+  variant = 0,
+}: {
+  id: string;
+  src: string;
+  alt: string;
+  variant?: number;
+}) {
+  return (
+    <div className={`roadmap-orb-photo roadmap-blob-v${variant}`}>
+      <svg className="roadmap-blob-svg" viewBox="-12 -10 304 304" role="img" aria-label={alt}>
+        <defs>
+          <clipPath id={id}>
+            <path d={BLOB_PATH} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${id})`}>
+          <image
+            href={src}
+            x="-12"
+            y="-10"
+            width="304"
+            height="304"
+            preserveAspectRatio="xMidYMid slice"
+          />
+        </g>
+        <path
+          className="roadmap-blob-outline"
+          d={BLOB_PATH}
+          transform="translate(9, 4)"
+          fill="none"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <main className="about-roadmap-page">
@@ -85,9 +131,12 @@ export default function AboutPage() {
           {/* Node 01: Right-aligned About block + Left photo accent */}
           <article className="roadmap-node roadmap-node-right reveal">
             <div className="roadmap-accent-media">
-              <div className="roadmap-orb-photo">
-                <img src="/assets/meal-service.webp" alt="A volunteer sharing food on the street" loading="lazy" />
-              </div>
+              <RoadmapBlobPhoto
+                id="roadmap-blob-1"
+                src="/assets/meal-service.webp"
+                alt="A volunteer sharing food on the street"
+                variant={0}
+              />
               <span className="roadmap-dot roadmap-dot-gold" aria-hidden="true"></span>
             </div>
             <div className="roadmap-card">
@@ -116,18 +165,24 @@ export default function AboutPage() {
             </div>
             <div className="roadmap-accent-media">
               <span className="roadmap-dot roadmap-dot-blue" aria-hidden="true"></span>
-              <div className="roadmap-orb-photo">
-                <img src="/assets/founder-with-mother.webp" alt="Rani with an elderly mother" loading="lazy" />
-              </div>
+              <RoadmapBlobPhoto
+                id="roadmap-blob-2"
+                src="/assets/founder-with-mother.webp"
+                alt="Rani with an elderly mother"
+                variant={1}
+              />
             </div>
           </article>
 
           {/* Node 03: Right-aligned Tali Temple */}
           <article className="roadmap-node roadmap-node-right reveal">
             <div className="roadmap-accent-media">
-              <div className="roadmap-orb-photo">
-                <img src="/assets/food-preparation.webp" alt="Volunteers preparing daily meals" loading="lazy" />
-              </div>
+              <RoadmapBlobPhoto
+                id="roadmap-blob-3"
+                src="/assets/food-preparation.webp"
+                alt="Volunteers preparing daily meals"
+                variant={2}
+              />
               <span className="roadmap-dot roadmap-dot-gold" aria-hidden="true"></span>
             </div>
             <div className="roadmap-card">
@@ -156,9 +211,12 @@ export default function AboutPage() {
             </div>
             <div className="roadmap-accent-media">
               <span className="roadmap-dot roadmap-dot-blue" aria-hidden="true"></span>
-              <div className="roadmap-orb-photo">
-                <img src="/assets/equipment-support.webp" alt="Medical equipment support across Kerala" loading="lazy" />
-              </div>
+              <RoadmapBlobPhoto
+                id="roadmap-blob-4"
+                src="/assets/equipment-support.webp"
+                alt="Medical equipment support across Kerala"
+                variant={3}
+              />
             </div>
           </article>
 
