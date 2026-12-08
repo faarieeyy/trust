@@ -358,7 +358,7 @@ export default function ContactForm() {
             </p>
             <h3>CSR Partnership Enquiry</h3>
             <p>
-              CSR-ready compliance: <strong>Reg. 189/2017 · 80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</strong>
+              CSR-ready compliance: <strong>Reg. 189/2017 · 80G · 12A · FCRA · NITI Aayog · MSME · LEI · PAN · TAN</strong>
             </p>
           </div>
 

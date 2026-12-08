@@ -51,10 +51,10 @@ const PROGRAMMES: Programme[] = [
     titleLine1: 'Hearts and Hunger',
     lead: 'A meal is more than food. It is care, dignity and hope.',
     body1:
-      'Initiated in 2017, Hearts and Hunger distributes freshly prepared meals to homeless people, street dwellers and individuals experiencing hunger—reaching more than 150 people on active distribution days.',
+      'Initiated in 2017, Hearts and Hunger distributes freshly prepared meals to homeless people, street dwellers and individuals experiencing hunger—reaching more than 100 people on active distribution days.',
     body2:
       'Our long-term vision is to establish a dedicated food distribution centre with proper facilities for food preparation, storage and serving in a safe, organised and dignified environment.',
-    fact: { value: '150+', label: 'people reached on active distribution days · Since 2017' },
+    fact: { value: '100+', label: 'people reached on active distribution days · Since 2017' },
     contribution:
       'Your donation helps us arrange ingredients, prepare nutritious meals, maintain regular food distribution and extend this service to more people who struggle to afford their daily food.',
     contactTopic: 'Food distribution',
@@ -62,7 +62,7 @@ const PROGRAMMES: Programme[] = [
     donateLabel: 'Sponsor daily meals',
     image: '/assets/meal-service.webp',
     imageAlt: 'A volunteer handing food to a person in need',
-    scribbleNote: '150+ meals daily',
+    scribbleNote: '100+ meals daily',
   },
   {
     num: '03',
@@ -74,7 +74,7 @@ const PROGRAMMES: Programme[] = [
       'Through Little Lives, Aashritha Charitable Trust extends medical and financial assistance to underprivileged children requiring critical surgeries, specialised treatments and other essential medical interventions.',
     body2:
       'Every child supported through this programme represents a family given renewed hope during one of the most difficult periods of their lives.',
-    fact: { value: 'Nearly ₹20 lakh', label: 'provided in child medical aid over two years' },
+    fact: { value: '₹25+ lakh', label: 'provided in child medical aid over two years' },
     contribution:
       "Your support can help a child undergo an essential surgery, receive specialised treatment or access medical care that would otherwise remain beyond the family's financial reach.",
     contactTopic: 'Little Lives child healthcare',

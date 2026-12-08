@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import JourneySection from '@/components/JourneySection';
-import ImpactStats from '@/components/ImpactStats';
 import OpeningHero from '@/components/OpeningHero';
 import GalleryShowcase from '@/components/GalleryShowcase';
 import { getExtraGalleryItems } from '@/lib/extraGallery';
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="home-editorial-canvas">
       {/* Scroll-Scrubbed Opening Video Hero */}
       <OpeningHero />
 
@@ -64,6 +62,33 @@ export default function HomePage() {
 
         <div className="home-ref-blob-stage">
           <svg
+            className="hero-halo-sketch"
+            viewBox="0 0 1240 580"
+            fill="none"
+            aria-hidden="true"
+          >
+            <ellipse
+              cx="620"
+              cy="290"
+              rx="590"
+              ry="255"
+              stroke="rgba(20, 99, 183, 0.2)"
+              strokeWidth="1.8"
+              strokeDasharray="10 10"
+              transform="rotate(-1.8 620 290)"
+            />
+            <ellipse
+              cx="620"
+              cy="290"
+              rx="570"
+              ry="242"
+              stroke="rgba(243, 195, 61, 0.42)"
+              strokeWidth="1.5"
+              strokeDasharray="4 14"
+              transform="rotate(1.4 620 290)"
+            />
+          </svg>
+          <svg
             className="home-ref-blob-svg"
             viewBox="0 0 1200 540"
             role="img"
@@ -78,10 +103,10 @@ export default function HomePage() {
               <image
                 href="/assets/hero-care.webp"
                 x="0"
-                y="0"
+                y="-20"
                 width="1200"
-                height="540"
-                preserveAspectRatio="xMidYMin slice"
+                height="580"
+                preserveAspectRatio="xMidYMid slice"
               />
             </g>
           </svg>
@@ -89,12 +114,19 @@ export default function HomePage() {
 
         <div className="home-ref-hero-foot">
           <span>Serving with compassion since 2009 · Reg. No. 189/2017</span>
-          <span>80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</span>
+          <span>80G · 12A · FCRA · NITI Aayog · MSME · LEI · PAN · TAN</span>
         </div>
       </section>
 
       {/* 4x2 Checkerboard Programmes Grid (Reference-inspired) */}
       <section className="home-checker-section section-pad" id="work" aria-labelledby="work-title">
+        <div className="section-sketch section-sketch-tr" aria-hidden="true">
+          <span className="scribble-note">Compassion in motion</span>
+          <svg className="sketch-draw-svg" viewBox="0 0 150 72" fill="none">
+            <path d="M12 18 C 46 6, 86 12, 118 42 C 126 50, 134 56, 140 60" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M126 60 L 142 62 L 138 46" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
         <div className="home-checker-head">
           <h2 id="work-title">Our Programmes</h2>
           <p>
@@ -105,66 +137,76 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="home-checker-grid">
-          {/* 1: Stat Card */}
-          <Link href="/services#pulse-of-life" className="checker-card checker-stat">
-            <span className="checker-label">Pulse of Life</span>
-            <p className="checker-desc">Free wheelchairs, hospital beds, airbeds, oxygen concentrators &amp; BiPAP across Kerala.</p>
-            <div className="checker-metric">
-              <strong>100s+</strong>
-              <small>Equipments Delivered</small>
+        <div className="home-checker-marquee">
+          {/* Row 1: Scrolls Left */}
+          <div className="checker-marquee-viewport">
+            <div className="checker-marquee-track">
+              {[0, 1].map((dup) => (
+                <div className="checker-marquee-group" key={`r1-${dup}`} aria-hidden={dup === 1}>
+                  <Link href="/services#pulse-of-life" className="checker-card checker-stat">
+                    <span className="checker-label">Pulse of Life</span>
+                    <p className="checker-desc">Free wheelchairs, hospital beds, airbeds, oxygen concentrators &amp; BiPAP across Kerala.</p>
+                    <div className="checker-metric">
+                      <strong>400+</strong>
+                      <small>Equipments Delivered</small>
+                    </div>
+                  </Link>
+
+                  <Link href="/services#pulse-of-life" className="checker-card checker-photo">
+                    <img src="/assets/equipment-support.webp" alt="Free medical equipment distribution across Kerala" loading="lazy" />
+                  </Link>
+
+                  <Link href="/services#hearts-and-hunger" className="checker-card checker-stat">
+                    <span className="checker-label">Hearts &amp; Hunger</span>
+                    <p className="checker-desc">Freshly prepared daily meals for homeless people and street dwellers since 2017.</p>
+                    <div className="checker-metric">
+                      <strong>100+</strong>
+                      <small>Daily Meals Served</small>
+                    </div>
+                  </Link>
+
+                  <Link href="/services#hearts-and-hunger" className="checker-card checker-photo">
+                    <img src="/assets/meal-service.webp" alt="Hearts and Hunger daily meal service" loading="lazy" />
+                  </Link>
+                </div>
+              ))}
             </div>
-          </Link>
+          </div>
 
-          {/* 2: Photo Card */}
-          <Link href="/services#pulse-of-life" className="checker-card checker-photo">
-            <img src="/assets/equipment-support.webp" alt="Free medical equipment distribution across Kerala" loading="lazy" />
-          </Link>
+          {/* Row 2: Scrolls Right */}
+          <div className="checker-marquee-viewport">
+            <div className="checker-marquee-track checker-marquee-reverse">
+              {[0, 1].map((dup) => (
+                <div className="checker-marquee-group" key={`r2-${dup}`} aria-hidden={dup === 1}>
+                  <Link href="/services#aashrayalayam" className="checker-card checker-photo">
+                    <img src="/assets/gallery/banyan-tree-care.webp" alt="Aashritha supporting abandoned elderly mothers" loading="lazy" />
+                  </Link>
 
-          {/* 3: Stat Card */}
-          <Link href="/services#hearts-and-hunger" className="checker-card checker-stat">
-            <span className="checker-label">Hearts &amp; Hunger</span>
-            <p className="checker-desc">Freshly prepared daily meals for homeless people and street dwellers since 2017.</p>
-            <div className="checker-metric">
-              <strong>150+</strong>
-              <small>Daily Meals Served</small>
+                  <Link href="/services#little-lives" className="checker-card checker-stat">
+                    <span className="checker-label">Little Lives</span>
+                    <p className="checker-desc">Critical medical and surgical assistance for underprivileged children in need.</p>
+                    <div className="checker-metric">
+                      <strong>₹25L+</strong>
+                      <small>Child Medical Aid</small>
+                    </div>
+                  </Link>
+
+                  <Link href="/services#rehabilitation-support" className="checker-card checker-photo">
+                    <img src="/assets/gallery/walker-handover.webp" alt="Healthcare and rehabilitation support" loading="lazy" />
+                  </Link>
+
+                  <Link href="/services#community-welfare" className="checker-card checker-stat">
+                    <span className="checker-label">Community Welfare</span>
+                    <p className="checker-desc">School kits, medical camps, rehabilitation &amp; support for vulnerable families.</p>
+                    <div className="checker-metric">
+                      <strong>14</strong>
+                      <small>Districts Reached</small>
+                    </div>
+                  </Link>
+                </div>
+              ))}
             </div>
-          </Link>
-
-          {/* 4: Photo Card */}
-          <Link href="/services#hearts-and-hunger" className="checker-card checker-photo">
-            <img src="/assets/meal-service.webp" alt="Hearts and Hunger daily meal service" loading="lazy" />
-          </Link>
-
-          {/* 5: Photo Card */}
-          <Link href="/services#aashrayalayam" className="checker-card checker-photo">
-            <img src="/assets/gallery/banyan-tree-care.webp" alt="Aashritha supporting abandoned elderly mothers" loading="lazy" />
-          </Link>
-
-          {/* 6: Stat Card */}
-          <Link href="/services#little-lives" className="checker-card checker-stat">
-            <span className="checker-label">Little Lives</span>
-            <p className="checker-desc">Critical medical and surgical assistance for underprivileged children in need.</p>
-            <div className="checker-metric">
-              <strong>₹20L+</strong>
-              <small>Child Medical Aid</small>
-            </div>
-          </Link>
-
-          {/* 7: Photo Card */}
-          <Link href="/services#rehabilitation-support" className="checker-card checker-photo">
-            <img src="/assets/gallery/walker-handover.webp" alt="Healthcare and rehabilitation support" loading="lazy" />
-          </Link>
-
-          {/* 8: Stat Card */}
-          <Link href="/services#community-welfare" className="checker-card checker-stat">
-            <span className="checker-label">Community Welfare</span>
-            <p className="checker-desc">School kits, medical camps, rehabilitation &amp; support for vulnerable families.</p>
-            <div className="checker-metric">
-              <strong>14</strong>
-              <small>Districts Reached</small>
-            </div>
-          </Link>
+          </div>
         </div>
       </section>
 
@@ -211,14 +253,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Impact Band */}
-      <section className="impact-band" aria-label="Aashritha at a glance">
-        <ImpactStats />
-        <div className="impact-orb" aria-hidden="true"></div>
-      </section>
-
       {/* Registrations & Legal Compliance */}
       <section className="registrations-section section-pad" id="registrations" aria-labelledby="registrations-title">
+        <div className="section-sketch section-sketch-tl" aria-hidden="true">
+          <svg className="sketch-draw-svg" viewBox="0 0 120 80" fill="none">
+            <circle cx="42" cy="40" r="24" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5 5" />
+            <path d="M32 40 L 40 48 L 54 32" stroke="var(--gold)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M74 34 Q 96 24 114 38" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+          <span className="scribble-note">Verified trust</span>
+        </div>
         <div className="registrations-header reveal">
           <div>
             <p className="eyebrow">
@@ -294,269 +338,29 @@ export default function HomePage() {
             <strong>TAN</strong>
             <p>Tax Deduction and Collection Account Number registered.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Work / Programmes Section */}
-      <section className="work-section section-pad" id="work" aria-labelledby="work-title">
-        <div className="section-heading reveal">
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow-dot"></span> Our Services &amp; Programmes
-            </p>
-            <h2 id="work-title">
-              Practical help.
-              <br />
-              <em>Human care.</em>
-            </h2>
+          <div className="reg-card reveal">
+            <div className="reg-card-top">
+              <span className="reg-tag">Udyam Registration</span>
+              <span className="reg-status">Verified</span>
+            </div>
+            <strong>MSME</strong>
+            <p>Registered under the Ministry of Micro, Small &amp; Medium Enterprises (Udyam).</p>
           </div>
-          <p className="section-lede">
-            At Aashritha Charitable Trust, we believe that everyone deserves access to basic necessities, healthcare, dignity and a better quality of life, regardless of their financial circumstances.
-          </p>
         </div>
-
-        <div className="program-grid">
-          <article className="program-card program-equipment reveal" data-depth="0.04">
-            <div className="program-image">
-              <img src="/assets/equipment-support.webp" alt="Community members receiving free medical equipment" loading="lazy" />
-              <span className="program-index">01 / HEALTH</span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Medical equipment</p>
-              <h3>
-                Pulse
-                <br />
-                of Life
-              </h3>
-              <p>Free medical equipment distribution for financially disadvantaged patients across Kerala, including wheelchairs, air beds and oxygen concentrators.</p>
-              <Link href="/services#pulse-of-life" className="program-foot">
-                Across Kerala <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-
-          <article className="program-card program-meals reveal" data-depth="0.05">
-            <div className="program-image">
-              <img src="/assets/meal-service.webp" alt="Aashritha volunteers sharing daily meals with people in need" loading="lazy" />
-              <span className="program-index">02 / SINCE 2017</span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Food security</p>
-              <h3>
-                Hearts
-                <br />
-                and Hunger
-              </h3>
-              <p>Daily food distribution for homeless people, street dwellers and individuals experiencing hunger. This initiative has been operating since 2017.</p>
-              <Link href="/services#hearts-and-hunger" className="program-foot">
-                Meals served with dignity <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-
-          <article className="program-card program-little reveal" data-depth="0.04">
-            <div className="little-art" aria-hidden="true">
-              <span className="little-sun"></span>
-              <span className="little-script">
-                A little help
-                <br />
-                can change
-                <br />
-                a whole future.
-              </span>
-              <span className="little-spark">✳</span>
-              <span className="little-number">
-                10<span> &amp; under</span>
-              </span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Child healthcare</p>
-              <h3>Little Lives</h3>
-              <p>
-                Medical and surgical assistance for underprivileged children, particularly those requiring critical medical interventions.
-              </p>
-              <Link href="/services#little-lives" className="program-foot">
-                Critical child medical aid <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-
-          <article className="program-card program-community reveal" data-depth="0.05">
-            <div className="program-image">
-              <img src="/assets/gallery/banyan-tree-care.webp" alt="Aashritha supporting elderly mothers with care and dignity" loading="lazy" />
-              <span className="program-index">04 / ELDER CARE</span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Shelter &amp; dignity</p>
-              <h3>
-                Aashritha’s
-                <br />
-                Aashrayalayam
-              </h3>
-              <p>Care, accommodation, food, clothing and essential support for destitute and abandoned elderly mothers.</p>
-              <Link href="/services#aashrayalayam" className="program-foot">
-                Care for elderly mothers <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-
-          <article className="program-card program-equipment reveal" data-depth="0.04">
-            <div className="program-image">
-              <img src="/assets/gallery/walker-handover.webp" alt="Rehabilitation and mobility assistance for patients and persons with disabilities" loading="lazy" />
-              <span className="program-index">05 / REHAB</span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Rehabilitation</p>
-              <h3>
-                Healthcare &amp;
-                <br />
-                Rehabilitation Support
-              </h3>
-              <p>Assistance for children with cerebral palsy, persons with disabilities and individuals requiring medical and rehabilitation support.</p>
-              <Link href="/services#rehabilitation-support" className="program-foot">
-                Dignified therapy &amp; care <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-
-          <article className="program-card program-community reveal" data-depth="0.05">
-            <div className="program-image">
-              <img src="/assets/gallery/elder-ration-kit.webp" alt="Distribution of essential kits and community welfare support" loading="lazy" />
-              <span className="program-index">06 / COMMUNITY</span>
-            </div>
-            <div className="program-copy">
-              <p className="program-kicker">Outreach &amp; relief</p>
-              <h3>
-                Community Welfare
-                <br />
-                Initiatives
-              </h3>
-              <p>Educational assistance, essential kits, humanitarian relief and support for vulnerable families across Kerala.</p>
-              <Link href="/services#community-welfare" className="program-foot">
-                Care, closer to home <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </article>
-        </div>
-
-        <p className="work-note reveal">
-          <span aria-hidden="true">✳</span> All beneficiary support services are free. Outreach also includes tribal communities, orphanages, old-age homes, persons with disabilities and underprivileged families.
-        </p>
-      </section>
-
-      {/* Interactive Journey section */}
-      <JourneySection />
-
-      {/* Founder Quote */}
-      <section className="founder-quote section-pad">
-        <div className="quote-mark" aria-hidden="true">“</div>
-        <blockquote className="reveal" data-text-depth="0.22">
-          “No one should have to suffer without a meal.”
-        </blockquote>
-        <div className="quote-credit reveal">
-          <span></span>
-          <p>
-            Rani, Founder
-            <br />
-            <small>Aashritha Charitable Trust</small>
-          </p>
-        </div>
-        <div className="quote-aside">A promise that became a daily practice.</div>
       </section>
 
       {/* Field Gallery */}
       <GalleryShowcase mode="home" extraItems={getExtraGalleryItems()} />
 
-      {/* Future Section */}
-      <section className="future-section section-pad" id="future" aria-labelledby="future-title">
-        <div className="future-header reveal">
-          <div>
-            <p className="eyebrow">
-              <span className="eyebrow-dot"></span> The work ahead
-            </p>
-            <h2 id="future-title">
-              A future where
-              <br />
-              <em>care has a home.</em>
-            </h2>
-          </div>
-          <p className="section-lede">
-            Aashritha is working towards permanent spaces for care—built with the community, for people who need them most.
-          </p>
-        </div>
-
-        <div className="future-grid">
-          <article className="future-card reveal">
-            <span className="future-no">01</span>
-            <div className="future-symbol symbol-home" aria-hidden="true">⌂</div>
-            <p className="future-kicker">Shelter · Future plan</p>
-            <h3>
-              Aashritha
-              <br />
-              Ashrayalayam
-            </h3>
-            <p>A planned permanent home in the Trust’s name to welcome around 10–35 elderly mothers with safe housing, nutritious food, healthcare, emotional support, and family.</p>
-            <Link href="/about#vision" className="future-arrow" aria-hidden="true">↗</Link>
-          </article>
-
-          <article className="future-card future-card-blue reveal">
-            <span className="future-no">02</span>
-            <div className="future-symbol symbol-rehab" aria-hidden="true">↗</div>
-            <p className="future-kicker">Rehabilitation · Future plan</p>
-            <h3>
-              Physiotherapy
-              <br />
-              and rehabilitation
-            </h3>
-            <p>A planned physiotherapy and rehabilitation centre for children with cerebral palsy, disabilities, and physical challenges—free or highly subsidised for families in need.</p>
-            <Link href="/about#vision" className="future-arrow" aria-hidden="true">↗</Link>
-          </article>
-
-          <article className="future-card future-card-yellow reveal">
-            <span className="future-no">03</span>
-            <div className="future-symbol symbol-food" aria-hidden="true">✳</div>
-            <p className="future-kicker">Food security · Future plan</p>
-            <h3>
-              A place to
-              <br />
-              share a meal
-            </h3>
-            <p>A planned food distribution shelter with dedicated facilities for preparation, storage, hygiene, and serving—strengthening the ongoing meal programme.</p>
-            <Link href="/about#vision" className="future-arrow" aria-hidden="true">↗</Link>
-          </article>
-        </div>
-
-        <p className="future-footnote reveal">
-          <span className="future-footnote-dot"></span> These are planned initiatives not yet operating. Aashritha currently supports around 5–8 elderly women who are staying in a hostel.
-        </p>
-      </section>
-
-      {/* Vision Section */}
-      <section className="vision-section">
-        <div className="vision-inner section-pad reveal">
-          <p className="eyebrow eyebrow-light">
-            <span className="eyebrow-dot"></span> Our vision
-          </p>
-          <h2 className="vision-headline">
-            <span className="vision-line">No mother without shelter.</span>
-            <span className="vision-line">No child denied rehabilitation.</span>
-            <span className="vision-line">
-              <em>No one left hungry.</em>
-            </span>
-          </h2>
-          <p>
-            We envision a compassionate, inclusive society where essential care and basic human needs are accessible to everyone, regardless of income or circumstance.
-          </p>
-          <Link className="button button-yellow" href="/contact">
-            Be part of the vision <span aria-hidden="true">↗</span>
-          </Link>
-          <div className="vision-shape vision-shape-one" aria-hidden="true"></div>
-          <div className="vision-shape vision-shape-two" aria-hidden="true"></div>
-        </div>
-      </section>
-
       {/* Connect Section */}
       <section className="connect-section section-pad" id="connect" aria-labelledby="connect-title">
+        <div className="connect-sketch-bridge" aria-hidden="true">
+          <svg className="sketch-draw-svg" viewBox="0 0 220 110" fill="none">
+            <path d="M12 84 C 66 22, 134 18, 198 56" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 7" />
+            <path d="M186 58 L 202 58 L 195 44" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M98 20 L 104 30 M112 16 L 114 26 M86 28 L 94 34" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </div>
         <div className="connect-copy reveal">
           <p className="eyebrow">
             <span className="eyebrow-dot"></span> Be part of the work

@@ -6,7 +6,7 @@ export default function ImpactStats() {
   const bandRef = useRef<HTMLDivElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
   const [mealRange, setMealRange] = useState({ min: 70, max: 100 });
-  const [aidLakhs, setAidLakhs] = useState(20);
+  const [aidLakhs, setAidLakhs] = useState(25);
 
   useEffect(() => {
     const el = bandRef.current;
@@ -29,7 +29,7 @@ export default function ImpactStats() {
               min: Math.round(eased * 70),
               max: Math.round(eased * 100),
             });
-            setAidLakhs(Math.max(1, Math.round(eased * 20)));
+            setAidLakhs(Math.max(1, Math.round(eased * 25)));
             if (elapsed < 1) {
               requestAnimationFrame(tick);
             }
@@ -67,7 +67,7 @@ export default function ImpactStats() {
         </span>
       </div>
       <div className="impact-stat reveal">
-        <strong>Nearly ₹{aidLakhs}L</strong>
+        <strong>₹{aidLakhs}+ lakh</strong>
         <span>
           in medical aid for children
           <br />

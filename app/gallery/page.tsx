@@ -53,7 +53,7 @@ export default function GalleryPage() {
                 <span>Field Photographs</span>
               </div>
               <div>
-                <strong>150+</strong>
+                <strong>100+</strong>
                 <span>Daily Meals</span>
               </div>
               <div>

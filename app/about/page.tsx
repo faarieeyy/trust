@@ -26,14 +26,15 @@ export default function AboutPage() {
             <p className="about-editorial-body">
               Officially established in 2017 (Reg. No. 189/2017) with service rooted since 2009, we provide free meals, medical equipment, child surgical aid, elder shelter, and community care across Kerala.
             </p>
-            <div className="about-editorial-dots" aria-label="Statutory registrations: 80G, 12A, FCRA, NITI Aayog, LEI, PAN, TAN">
+            <div className="about-editorial-dots" aria-label="Statutory registrations: 80G, 12A, FCRA, NITI Aayog, MSME, LEI, PAN, TAN">
               <span className="dot-gold" title="80G"></span>
               <span className="dot-gold" title="12A"></span>
               <span className="dot-gold" title="FCRA"></span>
               <span className="dot-cream" title="NITI Aayog"></span>
+              <span className="dot-cream" title="MSME"></span>
               <span className="dot-cream" title="LEI"></span>
               <span className="dot-cream" title="PAN & TAN"></span>
-              <small>80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</small>
+              <small>80G · 12A · FCRA · NITI Aayog · MSME · LEI · PAN · TAN</small>
             </div>
             <div className="about-editorial-actions">
               <a className="about-editorial-pill" href="#journey">
@@ -136,7 +137,7 @@ export default function AboutPage() {
                 On Sree Narayana Guru Jayanthi, Tali Temple entrusted Rani with food for 200 people. Joined by two NSS students, she served every grain—and saw it as a sign to begin again.
               </p>
               <p>
-                The next day she cooked rice and vegetables at home for 75 people. Today, <strong>Hearts &amp; Hunger</strong> reaches more than 150 people on active distribution days.
+                The next day she cooked rice and vegetables at home for 75 people. Today, <strong>Hearts &amp; Hunger</strong> reaches more than 100 people on active distribution days.
               </p>
             </div>
           </article>

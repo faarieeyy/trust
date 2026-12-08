@@ -401,6 +401,22 @@ export default function GalleryShowcase({
 
   return (
     <section className="gallery-section section-pad" id="gallery" aria-labelledby="gallery-title">
+      <div className="section-sketch gallery-sketch-l" aria-hidden="true">
+        <svg className="sketch-draw-svg" viewBox="0 0 110 90" fill="none">
+          <rect x="18" y="24" width="62" height="44" rx="8" stroke="currentColor" strokeWidth="2" />
+          <circle cx="49" cy="46" r="12" stroke="currentColor" strokeWidth="2" />
+          <path d="M36 24 L 42 15 L 56 15 L 62 24" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="70" cy="34" r="3" fill="var(--gold)" />
+        </svg>
+        <span className="scribble-note">Real stories</span>
+      </div>
+      <div className="section-sketch gallery-sketch-r" aria-hidden="true">
+        <span className="scribble-note">127+ moments</span>
+        <svg className="sketch-draw-svg" viewBox="0 0 120 80" fill="none">
+          <path d="M16 48 Q 42 18 68 42 T 108 28" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="4 6" />
+          <path d="M96 22 L 110 27 L 102 39" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
       <div className="gallery-header gallery-header-centered">
         <p className="eyebrow">
           <span className="eyebrow-dot"></span> Moments in the field
@@ -435,7 +451,7 @@ export default function GalleryShowcase({
         <div className="gallery-bento">
           {/* Col 1, Row 1: Dark Navy Stat Card */}
           <div className="gallery-stat-card gallery-bento-stat-1">
-            <strong>150+</strong>
+            <strong>100+</strong>
             <span>Daily Meals Served</span>
           </div>
 

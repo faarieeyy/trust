@@ -49,7 +49,7 @@ export default function DonatePage() {
             <span className="reg-tag">Statutory Compliance</span>
             <h3>Verified &amp; Accountable</h3>
             <p>
-              Aashritha Charitable Trust holds active registrations under <strong>Reg. No. 189/2017</strong>, <strong>80G</strong>, <strong>12A</strong>, <strong>FCRA</strong>, <strong>NITI Aayog</strong>, <strong>LEI</strong>, <strong>PAN</strong>, and <strong>TAN</strong>.
+              Aashritha Charitable Trust holds active registrations under <strong>Reg. No. 189/2017</strong>, <strong>80G</strong>, <strong>12A</strong>, <strong>FCRA</strong>, <strong>NITI Aayog</strong>, <strong>MSME</strong>, <strong>LEI</strong>, <strong>PAN</strong>, and <strong>TAN</strong>.
             </p>
           </div>
           <div className="donate-trust-card reveal">

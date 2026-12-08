@@ -27,7 +27,7 @@ export default function Footer() {
           </p>
           <div className="footer-reg-box">
             <span className="footer-reg-no">Reg. No. 189/2017</span>
-            <span className="footer-reg-list">80G · 12A · FCRA · NITI Aayog · LEI · PAN · TAN</span>
+            <span className="footer-reg-list">80G · 12A · FCRA · NITI Aayog · MSME · LEI · PAN · TAN</span>
           </div>
         </div>
 
